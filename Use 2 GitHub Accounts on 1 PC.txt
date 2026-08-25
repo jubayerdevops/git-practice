@@ -1,0 +1,53 @@
+$HOME -> C:\Users\jubay
+
+mkdir "C:\Users\jubay\.ssh"
+Get-ChildItem "C:\Users\jubay\.ssh"
+
+ssh-keygen -t ed25519 -C "jubayerhossen254@gmail.com" -f "C:\Users\jubay\.ssh\id_ed25519_personal"
+ssh-keygen -t ed25519 -C "jubayer.devops@gmail.com" -f "C:\Users\jubay\.ssh\id_ed25519_devops"
+
+Get-Service ssh-agent | Set-Service -StartupType Automatic
+Start-Service ssh-agent
+Get-Service ssh-agent
+
+ssh-add "C:\Users\jubay\.ssh\id_ed25519_personal"
+ssh-add "C:\Users\jubay\.ssh\id_ed25519_devops"
+
+ssh-add -l
+
+Get-Content "C:\Users\jubay\.ssh\id_ed25519_personal.pub"
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIByYYS6iKN3ssPUP0j0ZP3pUByafwUiGxexxxXloni9q jubayerhossen254@gmail.com
+Get-Content "C:\Users\jubay\.ssh\id_ed25519_devops.pub"
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIO+vSfQUle7tPR+dlHGIEmwcAxNr5FBQrvYaVEaYw1w0 jubayer.devops@gmail.com
+
+notepad "C:\Users\jubay\.ssh\config"
+
+Host github-personal
+    HostName github.com
+    User git
+    IdentityFile C:/Users/jubay/.ssh/id_ed25519_personal
+    IdentitiesOnly yes
+
+Host github-devops
+    HostName github.com
+    User git
+    IdentityFile C:/Users/jubay/.ssh/id_ed25519_devops
+    IdentitiesOnly yes
+
+
+ssh -T git@github-personal
+ssh -T git@github-devops
+
+git config user.name "Jubayer Hossen"
+git config user.email "jubayerhossen254@gmail.com"
+
+git config user.name "Jubayer Hossen"
+git config user.email "jubayer.devops@gmail.com"
+
+Example remote add:
+git remote add origin git@github-personal:jubayer254/git-practice.git
+git remote add origin git@github-devops:jubayerdevops/git-practice.git
+
+Initial push:
+git branch -M main
+git push -u origin main

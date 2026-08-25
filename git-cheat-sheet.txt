@@ -1,0 +1,3 @@
+REVERT ADD / UNSTAGE
+ALL -> git restore --staged .
+SPECIFIC PATH/FILE -> git restore --staged <path(s)> 
